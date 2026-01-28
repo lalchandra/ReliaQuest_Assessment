@@ -1,0 +1,16 @@
+spring.application.name: employee-api
+server.port: 8111
+
+spring.cache.type: caffeine
+
+employee:
+  api:
+    base-url: http://localhost:8112/api/v1/employee
+    retry:
+      max-attempts: 10
+      initial-delay: 10000   # 10 seconds - server rate limit is 30-90 seconds
+      multiplier: 2.0        # 10s, 20s, 40s, 80s... (capped at max-delay)
+      max-delay: 120000      # 2 minutes max wait between retries
+    timeout:
+      connect: 5000
+      read: 10000
